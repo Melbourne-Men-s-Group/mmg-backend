@@ -34,3 +34,9 @@ MMG's own Synapse and Postgres (`docker-compose.yml`), private to the LAN and Ta
 | Add an account | `./create-user.sh` |
 | Create private spaces | `./create-spaces.py <url> <data-dir>/synapse/homeserver.yaml @you:mmg.internal Leadership Members` |
 | Test on a throwaway copy | `tests/test.sh` |
+
+### Removing a room from a space
+
+Send `{"via": []}` as the content of both `m.space.child` and `m.space.parent`. Never send `{}`
+or redact the event: Element X cannot read a link without `via`, and its sync fails and
+retries in a loop.
