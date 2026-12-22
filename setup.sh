@@ -19,7 +19,7 @@ data=$(cd "$data" && pwd)
 secret() { openssl rand -hex 32; }
 db_password=$(secret)
 
-MMG_PUBLIC_URL=$public_url MMG_DB_PASSWORD=$db_password REGISTRATION_SECRET=$(secret) \
+MMG_DB_PASSWORD=$db_password REGISTRATION_SECRET=$(secret) \
 MACAROON_SECRET=$(secret) FORM_SECRET=$(secret) \
   python3 -c 'import os,string,sys; print(string.Template(sys.stdin.read()).substitute(os.environ), end="")' \
   <"$repo/synapse/homeserver.yaml.template" >"$data/synapse/homeserver.yaml"

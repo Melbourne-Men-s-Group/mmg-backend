@@ -1,6 +1,7 @@
 # Filled in by setup.sh. `server_name` is permanent: it is part of every user and room ID.
 server_name: "mmg.internal"
-public_baseurl: "${MMG_PUBLIC_URL}"
+# No public_baseurl: Synapse would tell clients to switch to it after sign-in, but the apps
+# reach this server by plain HTTP and browsers by HTTPS, and each must keep its own address.
 pid_file: /data/homeserver.pid
 signing_key_path: /data/signing.key
 log_config: /data/log.yaml
