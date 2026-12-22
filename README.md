@@ -32,4 +32,5 @@ MMG's own Synapse and Postgres (`docker-compose.yml`), private to the LAN and Ta
 | First-time setup | `./setup.sh <data-dir> <public-url>` |
 | Start | `docker compose --env-file <data-dir>/stack.env up -d` |
 | Add an account | `./create-user.sh` |
+| Create private spaces | `./create-spaces.py <url> <data-dir>/synapse/homeserver.yaml @you:mmg.internal Leadership Members` |
 | Test on a throwaway copy | `tests/test.sh` |

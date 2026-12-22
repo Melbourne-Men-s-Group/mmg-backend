@@ -1,33 +1,13 @@
 """What the app needs from the chat server. Run through tests/test.sh."""
-import json
+import functools
 import sys
-import urllib.error
-import urllib.request
+
+import client
+from client import check
 
 base, password = sys.argv[1], sys.stdin.read().strip()
-
-
-def call(method, path, body=None, token=None):
-    headers = {"Content-Type": "application/json"}
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    data = None if body is None else json.dumps(body).encode()
-    try:
-        with urllib.request.urlopen(urllib.request.Request(base + path, data, headers, method=method), timeout=20) as r:
-            return r.status, json.load(r)
-    except urllib.error.HTTPError as error:
-        return error.code, json.load(error)
-
-
-def check(name, condition):
-    print("ok  " if condition else "FAIL", name)
-    if not condition:
-        sys.exit(1)
-
-
-def login(user, secret):
-    return call("POST", "/_matrix/client/v3/login",
-                {"type": "m.login.password", "identifier": {"type": "m.id.user", "user": user}, "password": secret})
+call = functools.partial(client.call, base)
+login = functools.partial(client.login, base)
 
 
 _, versions = call("GET", "/_matrix/client/versions")

@@ -23,3 +23,4 @@ for user in alice bob; do
     -u "$user" -p "$password" --no-admin http://127.0.0.1:8008 >/dev/null
 done
 python3 "$repo/tests/smoke.py" "http://127.0.0.1:$port" <<<"$password"
+python3 "$repo/tests/spaces_test.py" "$tmp/synapse/homeserver.yaml" "http://127.0.0.1:$port" <<<"$password"
