@@ -1,0 +1,3 @@
+query Me {
+  loggedPerson { id preferredUsername name }
+}

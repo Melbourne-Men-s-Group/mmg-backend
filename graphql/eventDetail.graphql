@@ -1,0 +1,11 @@
+query EventDetail($uuid: UUID!) {
+  event(uuid: $uuid) {
+    id uuid title description beginsOn endsOn status joinOptions onlineAddress
+    picture { url }
+    physicalAddress { description street locality }
+    organizerActor { name preferredUsername }
+    attributedTo { name preferredUsername }
+    participantStats { participant }
+    options { maximumAttendeeCapacity }
+  }
+}

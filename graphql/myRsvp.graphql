@@ -1,0 +1,3 @@
+query MyRsvp($eventId: ID!) {
+  loggedPerson { participations(eventId: $eventId) { elements { id role } } }
+}

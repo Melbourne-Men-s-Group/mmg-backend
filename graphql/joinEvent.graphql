@@ -1,0 +1,3 @@
+mutation JoinEvent($eventId: ID!, $actorId: ID!) {
+  joinEvent(eventId: $eventId, actorId: $actorId) { id role }
+}

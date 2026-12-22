@@ -1,0 +1,12 @@
+query ListEvents($beginsOn: DateTime, $endsOn: DateTime, $page: Int, $limit: Int) {
+  searchEvents(beginsOn: $beginsOn, endsOn: $endsOn, page: $page, limit: $limit) {
+    total
+    elements {
+      id uuid title beginsOn status
+      picture { url }
+      physicalAddress { description locality }
+      participantStats { participant }
+      options { maximumAttendeeCapacity }
+    }
+  }
+}
