@@ -19,5 +19,17 @@ Closed: LAN only, no Cloudflare access to Mobilizon.
 
 ## Chat: Matrix
 
-Forest Network test stack, `test-matrix.theforestnetwork.earth`. It is already served publicly
-through Cloudflare.
+MMG's own Synapse and Postgres (`docker-compose.yml`), LAN only and not federated.
+
+- Homeserver URL: `http://<matrix-lan-host>:8118`. Plain HTTP, so the app needs an ATS exception.
+- Server name: `mmg.internal`, so users are `@name:mmg.internal`. It cannot be changed later;
+  a server for real members needs a fresh install under a real domain.
+- Sign-in is username and password. There is no Matrix Authentication Service.
+- No push notifications yet (that needs Sygnal and an Apple push key).
+
+| Task | Command |
+|---|---|
+| First-time setup | `./setup.sh <data-dir> <public-url>` |
+| Start | `docker compose --env-file <data-dir>/stack.env up -d` |
+| Add an account | `./create-user.sh` |
+| Test on a throwaway copy | `tests/test.sh` |

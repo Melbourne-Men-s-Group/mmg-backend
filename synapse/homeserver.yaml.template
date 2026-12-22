@@ -1,0 +1,37 @@
+# Filled in by setup.sh. `server_name` is permanent: it is part of every user and room ID.
+server_name: "mmg.internal"
+public_baseurl: "${MMG_PUBLIC_URL}"
+pid_file: /data/homeserver.pid
+signing_key_path: /data/signing.key
+log_config: /data/log.yaml
+media_store_path: /data/media_store
+
+listeners:
+  - port: 8008
+    type: http
+    tls: false
+    bind_addresses: ["0.0.0.0"]
+    resources:
+      - names: [client]
+        compress: false
+
+database:
+  name: psycopg2
+  args:
+    user: synapse
+    password: "${MMG_DB_PASSWORD}"
+    host: synapse-db
+    dbname: synapse
+    cp_min: 2
+    cp_max: 10
+
+# Closed server: no sign-ups, no federation, nothing fetched from outside.
+enable_registration: false
+federation_domain_whitelist: []
+trusted_key_servers: []
+url_preview_enabled: false
+report_stats: false
+
+registration_shared_secret: "${REGISTRATION_SECRET}"
+macaroon_secret_key: "${MACAROON_SECRET}"
+form_secret: "${FORM_SECRET}"

@@ -1,0 +1,49 @@
+# MMG chat server: Synapse + Postgres, LAN only.
+# Deliberately not on the shared `proxy` network, so the Cloudflare tunnel cannot reach it.
+# Run ./setup.sh first; it writes the config and the env file these variables come from.
+name: mmg
+
+services:
+  synapse-db:
+    image: postgres:16-alpine
+    container_name: ${MMG_PREFIX:-mmg}-synapse-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: synapse
+      POSTGRES_PASSWORD: ${MMG_DB_PASSWORD:?run ./setup.sh}
+      POSTGRES_DB: synapse
+      # Synapse refuses to start on any other collation.
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
+    volumes:
+      - ${MMG_DATA_DIR:?run ./setup.sh}/postgres:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "synapse"]
+      interval: 5s
+      retries: 20
+
+  synapse:
+    image: matrixdotorg/synapse:v1.161.0
+    container_name: ${MMG_PREFIX:-mmg}-synapse
+    restart: unless-stopped
+    environment:
+      SYNAPSE_CONFIG_PATH: /data/homeserver.yaml
+      UID: ${MMG_UID:?run ./setup.sh}
+      GID: ${MMG_GID:?run ./setup.sh}
+    volumes:
+      - ${MMG_DATA_DIR:?run ./setup.sh}/synapse:/data
+    ports:
+      - "${MMG_PORT:?run ./setup.sh}:8008"
+    networks: [internal, lan]
+    depends_on:
+      synapse-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8008/health"]
+      interval: 5s
+      retries: 30
+
+networks:
+  internal:
+    internal: true
+  lan:

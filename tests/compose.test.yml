@@ -1,0 +1,4 @@
+services:
+  synapse-db:
+    volumes: !override []
+    tmpfs: [/var/lib/postgresql/data]
