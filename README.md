@@ -1,11 +1,11 @@
 # MMG backend
 
 Backend contract for the Melbourne Men's Group app proof of concept.
-Closed: LAN only, no Cloudflare access to Mobilizon.
+Closed: reached over Tailscale (or the LAN), never through Cloudflare for Mobilizon.
 
 ## Events: Mobilizon 5.1.4
 
-- API: `POST http://<mobilizon-lan-host>:4000/api` (GraphQL). Plain HTTP, so the app needs an ATS exception.
+- API: `POST http://<tailscale-host>:4000/api` (GraphQL). Plain HTTP, so the app needs an ATS exception.
 - Operations: `graphql/`. Check them with `./check.py <api-url>`.
 - Sign in with the `login` mutation. Browser OAuth does not suit plain HTTP: the web pages
   send `upgrade-insecure-requests`.
@@ -19,9 +19,9 @@ Closed: LAN only, no Cloudflare access to Mobilizon.
 
 ## Chat: Matrix
 
-MMG's own Synapse and Postgres (`docker-compose.yml`), LAN only and not federated.
+MMG's own Synapse and Postgres (`docker-compose.yml`), private to the LAN and Tailscale, and not federated.
 
-- Homeserver URL: `http://<matrix-lan-host>:8118`. Plain HTTP, so the app needs an ATS exception.
+- Homeserver URL: `http://<tailscale-host>:8118`. Plain HTTP, so the app needs an ATS exception.
 - Server name: `mmg.internal`, so users are `@name:mmg.internal`. It cannot be changed later;
   a server for real members needs a fresh install under a real domain.
 - Sign-in is username and password. There is no Matrix Authentication Service.

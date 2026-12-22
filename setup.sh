@@ -2,7 +2,7 @@
 # Create the config, secrets and signing key for the MMG chat server. Safe to re-run:
 # it refuses to overwrite an existing install.
 #
-# Usage: ./setup.sh <data-dir> <public-url>     e.g. ./setup.sh /srv/mmg http://<lan-ip>:8118
+# Usage: ./setup.sh <data-dir> <public-url>     e.g. ./setup.sh /srv/mmg http://<tailscale-ip>:8118
 set -euo pipefail
 
 [[ $# -eq 2 ]] || { echo "Usage: $0 <data-dir> <public-url>" >&2; exit 2; }
