@@ -1,0 +1,34 @@
+# A throwaway Mobilizon, so RSVP can be tested without writing to the real one.
+# Versions match the real instance. Nothing persists.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: mobilizon
+      POSTGRES_PASSWORD: ${MZ_SECRET:?}
+      POSTGRES_DB: mobilizon
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      # -h forces TCP, which is closed while the image is still initialising.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U mobilizon -d mobilizon"]
+      interval: 2s
+      retries: 60
+  mobilizon:
+    image: kaihuri/mobilizon:5.1.4
+    container_name: mmg-mz-test
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      MOBILIZON_INSTANCE_HOST: mobilizon.test
+      MOBILIZON_INSTANCE_FEDERATING: "false"
+      MOBILIZON_INSTANCE_SECRET_KEY_BASE: ${MZ_SECRET:?}
+      MOBILIZON_INSTANCE_SECRET_KEY: ${MZ_SECRET:?}
+      MOBILIZON_DATABASE_USERNAME: mobilizon
+      MOBILIZON_DATABASE_PASSWORD: ${MZ_SECRET:?}
+      MOBILIZON_DATABASE_DBNAME: mobilizon
+      MOBILIZON_DATABASE_HOST: db
+    ports: ["127.0.0.1:${MZ_PORT:?}:4000"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000"]
+      interval: 3s
+      retries: 60

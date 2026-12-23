@@ -34,6 +34,9 @@ MMG's own Synapse and Postgres (`docker-compose.yml`), private to the LAN and Ta
 | Add an account | `./create-user.sh` |
 | Create private spaces | `./create-spaces.py <url> <data-dir>/synapse/homeserver.yaml @you:mmg.internal Leadership Members` |
 | Test on a throwaway copy | `tests/test.sh` |
+| Test RSVP on a throwaway Mobilizon | `tests/rsvp.sh` |
+
+Mobilizon refuses joins on a full event but accepts them on a past one, so clients must not offer RSVP once an event has started.
 
 ### Removing a room from a space
 
