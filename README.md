@@ -36,7 +36,11 @@ MMG's own Synapse and Postgres (`docker-compose.yml`), private to the LAN and Ta
 | Test on a throwaway copy | `tests/test.sh` |
 | Test RSVP on a throwaway Mobilizon | `tests/rsvp.sh` |
 
-Mobilizon refuses joins on a full event but accepts them on a past one, so clients must not offer RSVP once an event has started.
+Mobilizon refuses joins on a full event but accepts them on a past or cancelled one, so clients must not offer RSVP for either.
+`updateEvent` resets whatever it is not given, so clients send `eventForEdit`'s values back with every change.
+
+The real server is set to allow only group events, with only site admins creating groups, so only a
+group's admins and moderators can create events. Clients ask with `mayCreate`.
 
 ### Removing a room from a space
 

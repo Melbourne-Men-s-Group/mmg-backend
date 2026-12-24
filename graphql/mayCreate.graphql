@@ -1,0 +1,6 @@
+# Who may create events. When the server only allows group events, it takes a group's moderator or
+# administrator; otherwise anyone signed in can.
+query MayCreate {
+  config { restrictions { onlyGroupsCanCreateEvents } }
+  loggedPerson { memberships(limit: 100) { elements { role parent { id name preferredUsername } } } }
+}

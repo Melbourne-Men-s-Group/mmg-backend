@@ -1,0 +1,9 @@
+# Organiser only.
+query Participants($uuid: UUID!) {
+  event(uuid: $uuid) {
+    participants(roles: "participant,not_approved,rejected", limit: 200) {
+      total
+      elements { id role actor { name preferredUsername } }
+    }
+  }
+}

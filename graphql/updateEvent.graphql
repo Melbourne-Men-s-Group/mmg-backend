@@ -1,0 +1,9 @@
+# Mobilizon resets visibility, joinOptions, language, tags, contacts, picture and options when they are
+# left out, so send eventForEdit's values with every change.
+mutation UpdateEvent($eventId: ID!, $title: String, $description: String, $beginsOn: DateTime, $endsOn: DateTime,
+  $status: EventStatus, $physicalAddress: AddressInput, $visibility: EventVisibility, $joinOptions: EventJoinOptions,
+  $language: String, $tags: [String], $contacts: [Contact], $picture: MediaInput, $options: EventOptionsInput) {
+  updateEvent(eventId: $eventId, title: $title, description: $description, beginsOn: $beginsOn, endsOn: $endsOn,
+    status: $status, physicalAddress: $physicalAddress, visibility: $visibility, joinOptions: $joinOptions,
+    language: $language, tags: $tags, contacts: $contacts, picture: $picture, options: $options) { id uuid }
+}

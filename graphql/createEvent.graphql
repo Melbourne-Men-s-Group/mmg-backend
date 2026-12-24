@@ -1,0 +1,5 @@
+mutation CreateEvent($organizerActorId: ID!, $title: String!, $description: String!, $beginsOn: DateTime!, $endsOn: DateTime,
+  $joinOptions: EventJoinOptions, $attributedToId: ID, $physicalAddress: AddressInput, $options: EventOptionsInput) {
+  createEvent(organizerActorId: $organizerActorId, attributedToId: $attributedToId, title: $title, description: $description, beginsOn: $beginsOn, endsOn: $endsOn,
+    joinOptions: $joinOptions, visibility: PUBLIC, physicalAddress: $physicalAddress, options: $options) { id uuid }
+}

@@ -27,6 +27,11 @@ services:
       MOBILIZON_DATABASE_PASSWORD: ${MZ_SECRET:?}
       MOBILIZON_DATABASE_DBNAME: mobilizon
       MOBILIZON_DATABASE_HOST: db
+      # Nothing listens here, so no mail leaves. Without these, approving an RSVP is an HTTP 500.
+      MOBILIZON_SMTP_SERVER: 127.0.0.1
+      MOBILIZON_SMTP_PORT: "9"
+      MOBILIZON_SMTP_USERNAME: unused
+      MOBILIZON_SMTP_PASSWORD: unused
     ports: ["127.0.0.1:${MZ_PORT:?}:4000"]
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000"]

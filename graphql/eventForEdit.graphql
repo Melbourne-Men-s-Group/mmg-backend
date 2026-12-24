@@ -1,0 +1,16 @@
+# Everything updateEvent resets when it is left out, so an edit can send it back.
+query EventForEdit($uuid: UUID!) {
+  event(uuid: $uuid) {
+    id visibility joinOptions language
+    tags { title }
+    contacts { id }
+    picture { uuid }
+    options {
+      maximumAttendeeCapacity remainingAttendeeCapacity showRemainingAttendeeCapacity anonymousParticipation
+      attendees program commentModeration showParticipationPrice hideNumberOfParticipants showStartTime showEndTime
+      timezone hideOrganizerWhenGroupEvent isOnline
+      offers { price priceCurrency url }
+      participationConditions { title content url }
+    }
+  }
+}

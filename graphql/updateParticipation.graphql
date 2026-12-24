@@ -1,0 +1,3 @@
+mutation UpdateParticipation($id: ID!, $role: ParticipantRoleEnum!) {
+  updateParticipation(id: $id, role: $role) { id role }
+}
